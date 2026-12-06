@@ -26,9 +26,10 @@
 
         // method to check if right login information was entered
         public function canLogin($table, $where){
+            $conn = $this->connect();
             $condition = '';
             foreach($where as $key => $value){
-                $condition .= $key . " = '" . $value ."' AND ";
+                $condition .= $key . " = '" . $conn->real_escape_string($value) ."' AND ";
             }
             $condition = substr($condition, 0, -5);
             /* This code will convert array to string like this:
@@ -40,7 +41,7 @@
 
             // query
             $sql = "SELECT * FROM " . $table . " WHERE " . $condition;
-            $query = $this->connect()->query($sql);
+            $query = $conn->query($sql);
             // if number of rows is greater than 0, the user entered the right info. else, wrong data
             if(mysqli_num_rows($query)){
                 return true;
